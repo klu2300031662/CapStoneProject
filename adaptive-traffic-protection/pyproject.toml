@@ -1,0 +1,8 @@
+[tool.vercel]
+entrypoint = "gateway.main:app"
+
+[project]
+name = "adaptive-traffic-protection"
+version = "1.0.0"
+description = "Adaptive Traffic Protection – API Gateway Efficiency and Security"
+requires-python = ">=3.11"

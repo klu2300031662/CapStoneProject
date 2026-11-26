@@ -1,0 +1,24 @@
+# Vercel deployment requirements — gateway only.
+# Excludes streamlit, locust, pandas, plotly (dashboard / load-testing tools
+# that cannot run in a Vercel serverless Lambda).
+#
+# To use: rename this file to requirements.txt ONLY when deploying the gateway
+# to Vercel. Keep the full requirements.txt for local development and Docker.
+
+# Core framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+httpx==0.28.0
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# Configuration
+pyyaml==6.0.2
+python-dotenv==1.0.1
+
+# Metrics
+prometheus-client==0.21.1
+
+# Utilities
+aiofiles==24.1.0
+python-multipart==0.0.20

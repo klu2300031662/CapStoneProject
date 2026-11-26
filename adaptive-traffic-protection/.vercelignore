@@ -1,0 +1,24 @@
+# Vercel deployment — tell Vercel to ignore large files that are
+# not needed in the serverless Lambda bundle.
+
+# Local development & testing tools
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+
+# Dashboard & load-testing (not needed in gateway Lambda)
+dashboard/
+load_tests/
+
+# Docker files (not used by Vercel)
+Dockerfile
+docker-compose.yml
+
+# Test files
+tests/
+
+# Local data
+*.log
