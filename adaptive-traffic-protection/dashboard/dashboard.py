@@ -28,10 +28,19 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Defaults from environment
+# Defaults from Streamlit secrets (Cloud) or environment (local)
 # ---------------------------------------------------------------------------
-DEFAULT_GATEWAY_URL = os.environ.get("DASHBOARD_GATEWAY_URL", "http://localhost:8000")
-DEFAULT_ADMIN_KEY = os.environ.get(
+def _get_setting(key: str, default: str) -> str:
+    try:
+        if key in st.secrets:
+            return str(st.secrets[key])
+    except Exception:
+        pass
+    return os.environ.get(key, default)
+
+
+DEFAULT_GATEWAY_URL = _get_setting("DASHBOARD_GATEWAY_URL", "http://localhost:8000")
+DEFAULT_ADMIN_KEY = _get_setting(
     "ADMIN_API_KEY", "gateway-admin-secret-key-change-in-production"
 )
 
